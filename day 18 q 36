@@ -1,0 +1,47 @@
+Q36: Write a program to find the HCF (GCD) of two numbers.
+
+/*
+Sample Test Cases:
+Input 1:
+12 18
+Output 1:
+6
+
+Input 2:
+7 9
+Output 2:
+1
+
+*/
+
+  #include <stdio.h>
+
+int main() {
+    int a, b, i, hcf = 1;
+
+    // Take input from the user
+    printf("Enter two numbers: ");
+    scanf("%d %d", &a, &b);
+
+    // Find the smaller number
+    int min;
+
+    if (a < b) {
+        min = a;
+    }
+    else {
+        min = b;
+    }
+
+    // Calculate HCF
+    for (i = 1; i <= min; i++) {
+        if (a % i == 0 && b % i == 0) {
+            hcf = i;
+        }
+    }
+
+    // Display the result
+    printf("%d", hcf);
+
+    return 0;
+}
