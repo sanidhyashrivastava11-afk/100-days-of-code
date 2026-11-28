@@ -1,0 +1,57 @@
+Q43: Write a program to check if a number is a strong number.
+
+/*
+Sample Test Cases:
+Input 1:
+145
+Output 1:
+Strong number
+
+Input 2:
+123
+Output 2:
+Not strong number
+
+*/
+
+  #include <stdio.h>
+
+int main() {
+    int n, original, digit, i;
+    int factorial, sum = 0;
+
+    // Take input from the user
+    printf("Enter a number: ");
+    scanf("%d", &n);
+
+    // Store the original number
+    original = n;
+
+    // Extract each digit and calculate factorial
+    while (n > 0) {
+        digit = n % 10;
+
+        factorial = 1;
+
+        // Calculate factorial of each digit
+        for (i = 1; i <= digit; i++) {
+            factorial = factorial * i;
+        }
+
+        // Add factorial to sum
+        sum = sum + factorial;
+
+        // Remove the last digit
+        n = n / 10;
+    }
+
+    // Check whether the number is strong
+    if (sum == original) {
+        printf("Strong number");
+    }
+    else {
+        printf("Not strong number");
+    }
+
+    return 0;
+}
