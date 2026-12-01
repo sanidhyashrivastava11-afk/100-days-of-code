@@ -1,0 +1,53 @@
+Q94: Find the longest word in a sentence.
+
+/*
+Sample Test Cases:
+Input 1:
+I love programming
+Output 1:
+programming
+
+*/
+
+  #include <stdio.h>
+
+int main()
+{
+    char str[200], word[100];
+    int i = 0, j = 0;
+    int max = 0, len = 0;
+
+    fgets(str, sizeof(str), stdin);
+
+    while (str[i] != '\0' && str[i] != '\n')
+    {
+        if (str[i] != ' ')
+        {
+            word[j] = str[i];
+            j++;
+            len++;
+        }
+        else
+        {
+            if (len > max)
+            {
+                max = len;
+                word[j] = '\0';
+            }
+
+            j = 0;
+            len = 0;
+        }
+
+        i++;
+    }
+
+    if (len > max)
+    {
+        word[j] = '\0';
+    }
+
+    printf("%s", word);
+
+    return 0;
+}
