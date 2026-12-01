@@ -1,0 +1,84 @@
+Q95: Check if one string is a rotation of another.
+
+/*
+Sample Test Cases:
+Input 1:
+abcde
+deabc
+Output 1:
+Rotation
+
+Input 2:
+abc
+acb
+Output 2:
+Not rotation
+
+*/
+
+  #include <stdio.h>
+
+int main()
+{
+    char str1[100], str2[100], temp[200];
+    int i = 0, j = 0, k = 0, flag = 0;
+
+    scanf("%s", str1);
+    scanf("%s", str2);
+
+    while (str1[i] != '\0')
+    {
+        temp[i] = str1[i];
+        i++;
+    }
+
+    temp[i] = '\0';
+
+    while (str2[j] != '\0')
+    {
+        j++;
+    }
+
+    if (i != j)
+    {
+        printf("Not rotation");
+        return 0;
+    }
+
+    for (j = 0; j < i; j++)
+    {
+        temp[i + j] = str1[j];
+    }
+
+    temp[i + j] = '\0';
+
+    for (j = 0; j < i; j++)
+    {
+        flag = 1;
+
+        for (k = 0; k < i; k++)
+        {
+            if (temp[j + k] != str2[k])
+            {
+                flag = 0;
+                break;
+            }
+        }
+
+        if (flag == 1)
+        {
+            break;
+        }
+    }
+
+    if (flag == 1)
+    {
+        printf("Rotation");
+    }
+    else
+    {
+        printf("Not rotation");
+    }
+
+    return 0;
+}
